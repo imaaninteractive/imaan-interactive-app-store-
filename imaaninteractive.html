@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imaan Interactive - App Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2d89ef;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    #searchBox {
+      margin: 20px auto;
+      display: block;
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .app-store {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .app-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: 15px;
+      width: 250px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .app-card:hover {
+      transform: scale(1.05);
+    }
+    .app-card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+    .download-btn {
+      background: #2d89ef;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .download-btn:hover {
+      background: #1b5fbf;
+    }
+    .downloads {
+      margin-top: 8px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Imaan Interactive - App Store</h1>
+    <p>Download our apps easily!</p>
+  </header>
+
+  <!-- Search Box -->
+  <input type="text" id="searchBox" placeholder="Search app by name...">
+
+  <!-- App List -->
+  <div class="app-store" id="appList">
+    <div class="app-card" data-name="safe lingo">
+      <img src="https://i.ibb.co.com/35w6xfNk/file-00000000883c61f7807f69ca62fefa90.png"" alt="App Logo">
+      <h3>safe lingo</h3>
+      <p>Learn english with interactive lessons.</p>
+      <a href="https://drive.google.com/file/d/1rlanLr83EXta7rRYEfU-5f8S91JZMh3q/view?usp=drivesdk" class="download-btn">Download</a>
+      <div class="downloads">Downloads: 120</div>
+    </div>
+
+    <div class="app-card" data-name="takabook app">
+      <img src="https://i.ibb.co.com/Qv1thgyf/Screenshot-20250913-111047-One-UI-Home.jpg" alt="App Logo">
+      <h3>Taka book</h3>
+      <p>Keep customer records very easily</p>
+      <a href="https://drive.google.com/file/d/1IZCWWIJV6Srz-IThddCsGXLqnRNV6i4N/view?usp=drivesdk" class="download-btn">Download</a>
+      <div class="downloads">Downloads: 95</div>
+    </div>
+
+    <div class="app-card" data-name="Quarbani guide 2025">
+      <img src="https://i.ibb.co.com/BJNnggX/Screenshot-20251121-182303-One-UI-Home.jpg" alt="App Logo">
+      <h3>Quarbani guide 2025</h3>
+      <p>May your sacrifice be in the name of Allah, the Most Pure.</p>
+      <a href="https://drive.google.com/file/d/1Odzej4cug0kAActT_X3QUudW7SADfLvs/view?usp=drivesdk" class="download-btn">Download</a>
+      <div class="downloads">Downloads: 25</div>
+    </div>
+  </div>
+
+  <script>
+    // Search Function
+    const searchBox = document.getElementById('searchBox');
+    const appCards = document.querySelectorAll('.app-card');
+
+    searchBox.addEventListener('input', () => {
+      const searchValue = searchBox.value.toLowerCase();
+      appCards.forEach(card => {
+        const appName = card.getAttribute('data-name').toLowerCase();
+        if (appName.includes(searchValue)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
